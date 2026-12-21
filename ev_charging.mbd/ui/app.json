@@ -1,0 +1,9 @@
+{
+  "type": "application",
+  "title": "EV Charging",
+  "version": "1.0.0",
+  "initialRoute": "/",
+  "routes": {
+    "/": "ui://pages/charger"
+  }
+}

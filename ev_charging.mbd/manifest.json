@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "id": "com.makemind.sample.ev_charging",
+    "name": "EV Charging",
+    "version": "1.0.1",
+    "schemaVersion": "1.0.0",
+    "type": "application",
+    "entryPoint": "ui.app",
+    "description": "A charging session is billed for the energy the charger's meter delivered, not for time; an unplugged car closes the session on what it got, and a busy connector cannot start a second session.",
+    "provider": "MakeMind",
+    "license": "MIT",
+    "category": "business",
+    "tags": [
+      "sample"
+    ],
+    "publisher": {
+      "name": "makemind.dev",
+      "email": "dev@makemind.dev"
+    }
+  },
+  "compatibility": { "minRuntimeVersion": "0.1.0" }
+}

@@ -1,0 +1,43 @@
+{
+  "type": "page",
+  "title": "Bay 4 · charger",
+  "version": "1.0.0",
+  "state": { "initial": { "bay": { "rows": [], "bills": [], "rule": "", "source": "" }, "notice": "" } },
+  "onInit": { "type": "resource", "action": "subscribe", "uri": "charger://bay/4", "binding": "bay" },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear", "direction": "vertical", "alignment": "center", "spacing": 12,
+      "children": [
+        { "type": "text", "text": "CAR PARK · BAY 4 · TWO CONNECTORS",
+          "style": { "fontSize": 13, "color": "#64748b", "letterSpacing": 2.0 } },
+        { "type": "box", "width": 640,
+          "child": { "type": "list", "items": "{{bay.rows}}", "shrinkWrap": true, "spacing": 6,
+            "itemTemplate": { "type": "linear", "direction": "horizontal", "children": [
+              { "type": "container", "width": 120, "child": { "type": "text", "text": "{{item.connector}}",
+                "style": { "fontSize": 16, "fontWeight": "bold", "color": "#0f172a" } } },
+              { "type": "container", "width": 110, "child": { "type": "text", "text": "{{item.state}}",
+                "style": { "fontSize": 15, "color": "#0f766e" } } },
+              { "type": "container", "width": 140, "child": { "type": "text", "text": "{{item.meter}}",
+                "style": { "fontSize": 15, "color": "#475569" } } },
+              { "type": "expanded", "child": { "type": "text", "text": "{{item.session}}", "maxLines": 1,
+                "style": { "fontSize": 15, "color": "#1d4ed8" } } }
+            ] } } },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Start A",
+            "onTap": { "type": "tool", "tool": "bay.start", "params": { "connector": "A" } } },
+          { "type": "button", "label": "Start B",
+            "onTap": { "type": "tool", "tool": "bay.start", "params": { "connector": "B" } } },
+          { "type": "button", "label": "Stop A",
+            "onTap": { "type": "tool", "tool": "bay.stop", "params": { "connector": "A" } } }
+        ] },
+        { "type": "text", "text": "{{notice}}", "style": { "fontSize": 15, "color": "#b45309" } },
+        { "type": "box", "width": 640,
+          "child": { "type": "list", "items": "{{bay.bills}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}", "style": { "fontSize": 14, "color": "#334155" } } } },
+        { "type": "text", "text": "{{bay.rule}}", "style": { "fontSize": 13, "color": "#64748b" } },
+        { "type": "text", "text": "{{bay.source}}", "style": { "fontSize": 13, "color": "#64748b" } }
+      ]
+    }
+  }
+}
